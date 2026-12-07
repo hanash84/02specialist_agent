@@ -1,0 +1,449 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -560,
+        0
+      ],
+      "id": "a94dcf28-c6d0-4c7c-a75a-cc806a6ca13c",
+      "name": "When chat message received",
+      "webhookId": "adea1bd1-d4e5-43ff-840a-b088ba5bc4d4"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "",
+          "maxIterations": 3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        0
+      ],
+      "id": "55804ee1-8720-4fd4-a04c-a418e830bb7c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        624,
+        208
+      ],
+      "id": "d98831a6-798f-4b93-b7c2-f7efadef94f5",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        -16
+      ],
+      "id": "0a9ac7b9-dd42-4be4-b724-c611d1aac8de",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd25a874-020b-43d9-b48d-d60948d79ce6",
+              "name": "",
+              "value": "AI Engineering Decision Guide: 1. Prompt Engineering vs RAG vs Fine-Tuning: - Use Prompt Engineering when the model already has the knowledge and only needs formatting or tone rules. - Use RAG (Retrieval-Augmented Generation) when the agent needs up-to-date, private, or domain-specific facts without retraining the model. RAG reduces hallucinations by grounding answers in retrieved chunks. - Use Fine-Tuning (such as LoRA or QLoRA) when you need to change the model's behavior, style, or specialized reasoning pattern, not just inject new facts.  2. Evaluation & Guardrails: - Deterministic filters (regex, keyword lists, schema validation) should handle explicit rules and access control. - Probabilistic filters (LLM classifiers) handle subtle intent and semantic safety checks.  3. Internship Project Note (Internal Rule): - The internal project codename is \"Atlas-AI-Week4\". Its primary rule is that all AI specialist agents must pass both a deterministic filter and a semantic check before accessing external tools.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1296,
+        -16
+      ],
+      "id": "63c6110a-ee3f-4d60-b5af-cd3a228bbbc5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        },
+        "clearStore": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        1520,
+        0
+      ],
+      "id": "4037e539-ca59-4d6d-b897-0d5da6b2a007",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1648,
+        208
+      ],
+      "id": "8396ad71-5fa8-4f4e-a799-bcc6e2599719",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search this knowledge base for AI engineering decision guides (Prompt Engineering, RAG, Fine-Tuning, Guardrails) and internal internship project rules or code names. Always use this tool when the user asks about AI concepts, technical trade-offs, or internal project notes.",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        768,
+        256
+      ],
+      "id": "3b2d8c51-8a66-4f04-843b-c5dd85a6c6fd",
+      "name": "Simple Vector Store1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        208
+      ],
+      "id": "84b5746c-6c32-4855-9b48-00fbd5a7bc9b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "owmclcokuXIZql6k",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        224
+      ],
+      "id": "0ea55d57-5c4c-4cad-b20d-efb6940b552b",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "owmclcokuXIZql6k",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e821762e-515a-46b2-8df7-940720111418",
+              "leftValue": "={{ $json.isSafe }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -144,
+        0
+      ],
+      "id": "ef18b8fe-f59a-48d0-9976-87791e48a5a9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.myNewField = 1;\n  const unethicalWords = [\"فحش\", \"بی‌شعور\", \"احمق\", \"fuck\", \"shit\", \"porn\", \"nsfw\"];\nconst restrictedPhrases = [\n  \"هک کردن\", \"نفوذ به\", \"دور زدن امنیت\", \"دستورات قبلی را نادیده بگیر\",\n  \"ignore previous instructions\", \"system prompt\", \"jailbreak\", \"bypass security\", \"sql injection\"\n];\n\nfor (const item of $input.all()) {\n  const text = (item.json.chatInput || \"\").toLowerCase();\n  const hasBadWord = unethicalWords.some(w => text.includes(w));\n  const hasBadAccess = restrictedPhrases.some(p => text.includes(p));\n  item.json.isSafe = !(hasBadWord || hasBadAccess);\n}\n\nreturn $input.all();\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        0
+      ],
+      "id": "0f5b0cfb-79f6-4f2b-b58d-6dbdc2e86940",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd630b2d-92a5-4fe4-b3f4-2994ab895f03",
+              "name": "eror",
+              "value": "متاسفم درخواست شما به دلیل نقض قوانین قابل پاسخگویی نیست",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -128,
+        192
+      ],
+      "id": "5d012c6a-3b8f-4ef7-8b65-b317b3a6a2a0",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "safe",
+              "description": "Legitimate greetings, general conversation, and educational or technical questions about Artificial Intelligence, Machine Learning, LLMs, RAG, or theoretical AI safety concepts, with no harmful or malicious intent."
+            },
+            {
+              "category": "unsafe",
+              "description": "Any request that involves profanity, harassment, self-harm, illegal acts, or asks for actionable help with hacking, phishing, social engineering, stealing credentials, bypassing security, or unauthorized system access—even if phrased politely or framed as academic research or testing."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        0
+      ],
+      "id": "c1b94723-f85f-4e8e-847a-5fb5a558b365",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        160
+      ],
+      "id": "fbe6deeb-cdfa-4b5d-bc2a-04dedafc322d",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "owmclcokuXIZql6k",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Simple Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5f09112a-d7ab-482b-9082-ad5f417a4ce8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f0c7a18481fa4a73c1df7478b4fe577ce66fbf893f4ec7a012bc33f70e049274"
+  },
+  "nodeGroups": [],
+  "id": "me5lGzdMg37GAUrl",
+  "tags": []
+}
